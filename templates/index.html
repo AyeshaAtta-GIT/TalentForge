@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TalentForge - Modern Online Job Portal System">
+    <title>TalentForge | Home</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🔍 Talent<span>Forge</span></a>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-item active">Home</a>
+                <a href="about.html" class="nav-item">About Us</a>
+                <a href="jobs.html" class="nav-item">Find Jobs</a>
+                <a href="dashboard.html" class="nav-item" id="navDashboardLink">My Dashboard</a>
+                <a href="contact.html" class="nav-item">Contact</a>
+                <a href="login.html" class="btn-login" id="navAuthBtn">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Forge Your Future. Find Your Fit.</h1>
+            <p>Explore verified opportunities where your skills are valued and your career grows.</p>
+            <div class="search-box">
+                <input type="text" id="homeSearchTitle" placeholder="Job title or keyword (e.g. Cloud)">
+                <input type="text" id="homeSearchLocation" placeholder="Location (e.g. Multan, Lahore)">
+                <button class="btn-search" id="homeSearchBtn">Search Jobs</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="companies">
+        <div class="container">
+            <p class="trusted-text">Trusted by leading technology teams</p>
+            <div class="company-logos">
+                <span>NexaCloud</span><span>CyberShield</span><span>PixelCraft</span><span>VeriSoft</span><span>DataCore</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <h2>Browse by Category</h2>
+            <p class="subtitle">Explore jobs tailored to your expertise</p>
+            <div class="category-grid">
+                <a href="jobs.html?category=Web+Development" class="cat-card">
+                    <div class="cat-icon">💻</div>
+                    <h4>Web Development</h4>
+                    <p data-cat-count="Web Development">0 Jobs</p>
+                </a>
+                <a href="jobs.html?category=Cybersecurity" class="cat-card">
+                    <div class="cat-icon">🛡️</div>
+                    <h4>Cybersecurity</h4>
+                    <p data-cat-count="Cybersecurity">0 Jobs</p>
+                </a>
+                <a href="jobs.html?category=Cloud+%26+DevOps" class="cat-card">
+                    <div class="cat-icon">☁️</div>
+                    <h4>Cloud &amp; DevOps</h4>
+                    <p data-cat-count="Cloud & DevOps">0 Jobs</p>
+                </a>
+                <a href="jobs.html?category=UI%2FUX+Design" class="cat-card">
+                    <div class="cat-icon">🎨</div>
+                    <h4>UI/UX Design</h4>
+                    <p data-cat-count="UI/UX Design">0 Jobs</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="container job-listings">
+            <div class="section-header">
+                <div>
+                    <h2>Latest jobs from top companies</h2>
+                    <p class="subtitle">Get your desired job from verified employers</p>
+                </div>
+                <a href="jobs.html" class="view-all">View All Jobs →</a>
+            </div>
+
+            <div class="jobs-grid" id="homeJobsGrid"></div>
+        </section>
+    </main>
+
+    <section class="steps-section">
+        <div class="container">
+            <h2>How TalentForge Works</h2>
+            <p class="subtitle">Land your next role in 3 simple steps</p>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <h4>Create an Account</h4>
+                    <p>Sign up and build your professional profile with your skills and resume.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <h4>Search &amp; Filter Jobs</h4>
+                    <p>Browse verified openings filtered by role, city, and job type.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <h4>Apply &amp; Track Status</h4>
+                    <p>Submit your application in one click and track your status in My Dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="logo footer-logo">🔍 Talent<span>Forge</span></div>
+                <p>Connecting talented professionals with top companies across Pakistan and worldwide.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="jobs.html">Browse Jobs</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="dashboard.html">Track Applications</a></li>
+                    <li><a href="contact.html">Contact Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>For Employers</h4>
+                <ul>
+                    <li><a href="dashboard.html">Post a Job</a></li>
+                    <li><a href="dashboard.html">Employer Dashboard</a></li>
+                    <li><a href="login.html">Employer Account</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 TalentForge. All rights reserved.</p></div>
+    </footer>
+    <!-- Quick Apply Modal -->
+    <div class="modal-overlay" id="applyModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeApplyModal()" aria-label="Close Modal">✕</button>
+            <h3 id="modalJobTitle">Apply for Job</h3>
+            <p id="modalCompany" class="subtitle" style="margin-bottom: 18px;">Company Name</p>
+            <form id="quickApplyForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="applyName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="applyEmail" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Upload Resume (PDF / DOCX)</label>
+                    <input type="file" id="applyResumeFile" accept=".pdf,.doc,.docx">
+                </div>
+                <div class="form-group">
+                    <label>Portfolio / GitHub Link (Optional)</label>
+                    <input type="url" id="applyPortfolio" placeholder="https://github.com/yourusername">
+                </div>
+                <button type="submit" class="btn-apply" style="width: 100%; padding: 12px;">Submit Application</button>
+            </form>
+        </div>
+    </div>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

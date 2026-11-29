@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TalentForge - Modern Online Job Portal System">
+    <title>TalentForge | Login & Register</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🔍 Talent<span>Forge</span></a>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="about.html" class="nav-item">About Us</a>
+                <a href="jobs.html" class="nav-item">Find Jobs</a>
+                <a href="dashboard.html" class="nav-item" id="navDashboardLink">My Dashboard</a>
+                <a href="contact.html" class="nav-item">Contact</a>
+                <a href="login.html" class="btn-login" id="navAuthBtn">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTabBtn" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" id="registerTabBtn" onclick="switchAuthTab('register')">Create Account</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <h2>Welcome Back</h2>
+                <p class="subtitle" style="margin-bottom: 20px;">Sign in to manage your applications and dashboard</p>
+                
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <div style="text-align: right; margin-bottom: 12px;">
+                    <a href="#" onclick="switchAuthTab('forgot'); return false;" style="font-size: 0.85rem; color: var(--primary-color); text-decoration: none;">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-apply" style="width: 100%; padding: 12px;">Sign In</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <h2>Join TalentForge</h2>
+                <p class="subtitle" style="margin-bottom: 20px;">Create a free account to get started</p>
+
+                <div class="role-selector">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="Job Seeker" checked> Job Seeker
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="Employer"> Employer
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Name / Company Name</label>
+                    <input type="text" id="regName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" required placeholder="Create a strong password">
+                </div>
+                <button type="submit" class="btn-apply" style="width: 100%; padding: 12px; margin-top: 8px;">Create Account</button>
+            </form>
+
+            <!-- Forgot Password Form -->
+            <form id="forgotForm" class="auth-form" style="display: none;">
+                <h2>Reset Password</h2>
+                <p class="subtitle" style="margin-bottom: 20px;">Enter your registered email to set a new password</p>
+                <div class="form-group">
+                    <label>Registered Email</label>
+                    <input type="email" id="forgotEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="forgotNewPassword" required placeholder="Enter new password">
+                </div>
+                <button type="submit" class="btn-apply" style="width: 100%; padding: 12px;">Update Password</button>
+                <p style="text-align:center; margin-top: 14px; font-size: 0.88rem;">
+                    <a href="#" onclick="switchAuthTab('login'); return false;" style="color: var(--primary-color);">Back to Login</a>
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="logo footer-logo">🔍 Talent<span>Forge</span></div>
+                <p>Connecting talented professionals with top companies across Pakistan and worldwide.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="jobs.html">Browse Jobs</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="dashboard.html">Track Applications</a></li>
+                    <li><a href="contact.html">Contact Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>For Employers</h4>
+                <ul>
+                    <li><a href="dashboard.html">Post a Job</a></li>
+                    <li><a href="dashboard.html">Employer Dashboard</a></li>
+                    <li><a href="login.html">Employer Account</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 TalentForge. All rights reserved.</p></div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
