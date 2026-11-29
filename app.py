@@ -1,9 +1,9 @@
 import csv
 import os
 from datetime import datetime
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, render_template, request
 
-app = Flask(__name__, static_folder=".", static_url_path="")
+app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -33,7 +33,6 @@ def ensure_csv_files():
             with open(MSGS_CSV, "w", newline="", encoding="utf-8") as f:
                 csv.writer(f).writerow(["name", "email", "subject", "message", "date"])
     except OSError:
-        # Read-only filesystem (e.g. Vercel) par startup crash se bachne ke liye
         pass
 
 
@@ -42,15 +41,19 @@ ensure_csv_files()
 
 @app.route("/")
 def home():
-    return send_from_directory(BASE_DIR, "index.html")
+    return render_template("index.html")
 
 
-@app.route("/<path:file_name>")
-def files(file_name):
-    safe_path = os.path.abspath(os.path.join(BASE_DIR, file_name))
-    if safe_path.startswith(BASE_DIR + os.sep) and os.path.isfile(safe_path):
-        return send_from_directory(BASE_DIR, file_name)
-    return jsonify({"error": "Not found"}), 404
+@app.route("/<page_name>")
+def render_page(page_name):
+    if page_name.startswith("api/"):
+        return jsonify({"error": "Not found"}), 404
+    if not page_name.endswith(".html"):
+        page_name = f"{page_name}.html"
+    try:
+        return render_template(page_name)
+    except Exception:
+        return jsonify({"error": "Not found"}), 404
 
 
 # 1) Jobs read aur search karna (data/job.csv se)

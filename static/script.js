@@ -108,6 +108,38 @@ function initHome() {
     }
 }
 
+async function renderFilteredJobs() {
+    const grid = document.getElementById("allJobsGrid");
+    if (!grid) return;
+
+    const kwInput = document.getElementById("filterKeyword");
+    const catSelect = document.getElementById("filterCategory");
+    const citySelect = document.getElementById("filterCity");
+    const boxes = document.querySelectorAll(".type-checkbox");
+
+    const types = Array.from(boxes).filter(b => b.checked).map(b => b.value).join(",");
+    const jobs = await loadJobs({
+        q: kwInput?.value.trim() || "",
+        category: catSelect?.value || "",
+        city: citySelect?.value || "",
+        type: types
+    });
+
+    const user = getCurrentUser();
+    let appliedSet = new Set();
+    if (user) {
+        const res = await fetch("/api/applications");
+        if (res.ok) {
+            const apps = await res.json();
+            apps.filter(a => a.userEmail === user.email).forEach(a => appliedSet.add(a.jobId));
+        }
+    }
+
+    const countEl = document.getElementById("resultsCount");
+    if (countEl) countEl.textContent = `Showing ${jobs.length} available jobs`;
+    grid.innerHTML = jobs.length ? jobs.map(j => jobCardHTML(j, appliedSet)).join("") : "<p>No matching jobs found.</p>";
+}
+
 async function initJobsPage() {
     const grid = document.getElementById("allJobsGrid");
     if (!grid) return;
@@ -125,37 +157,20 @@ async function initJobsPage() {
         if (catSelect && params.get("category")) catSelect.value = params.get("category");
         if (citySelect && params.get("city")) citySelect.value = params.get("city").toLowerCase();
 
-        kwInput?.addEventListener("input", initJobsPage);
-        catSelect?.addEventListener("change", initJobsPage);
-        citySelect?.addEventListener("change", initJobsPage);
-        boxes.forEach(b => b.addEventListener("change", initJobsPage));
+        kwInput?.addEventListener("input", renderFilteredJobs);
+        catSelect?.addEventListener("change", renderFilteredJobs);
+        citySelect?.addEventListener("change", renderFilteredJobs);
+        boxes.forEach(b => b.addEventListener("change", renderFilteredJobs));
         resetBtn?.addEventListener("click", () => {
             if (kwInput) kwInput.value = "";
             if (catSelect) catSelect.value = "";
             if (citySelect) citySelect.value = "";
             boxes.forEach(b => b.checked = false);
-            initJobsPage();
+            renderFilteredJobs();
         });
     }
 
-    const types = Array.from(boxes).filter(b => b.checked).map(b => b.value).join(",");
-    const jobs = await loadJobs({
-        q: kwInput?.value.trim() || "",
-        category: catSelect?.value || "",
-        city: citySelect?.value || "",
-        type: types
-    });
-
-    const user = getCurrentUser();
-    let appliedSet = new Set();
-    if (user) {
-        const apps = await (await fetch("/api/applications")).json();
-        apps.filter(a => a.userEmail === user.email).forEach(a => appliedSet.add(a.jobId));
-    }
-
-    const countEl = document.getElementById("resultsCount");
-    if (countEl) countEl.textContent = `Showing ${jobs.length} available jobs`;
-    grid.innerHTML = jobs.length ? jobs.map(j => jobCardHTML(j, appliedSet)).join("") : "<p>No matching jobs found.</p>";
+    await renderFilteredJobs();
 }
 
 async function initJobDetail() {
@@ -198,7 +213,8 @@ async function initDashboard() {
     document.getElementById("dashHeading").textContent = `Welcome, ${user.name}`;
     document.getElementById("dashSubheading").textContent = `Role: ${user.role} (${user.email})`;
 
-    const apps = await (await fetch("/api/applications")).json();
+    const appsRes = await fetch("/api/applications");
+    const apps = appsRes.ok ? await appsRes.json() : [];
 
     if (user.role === "Employer") {
         const myJobs = getAllJobs().filter(j => j.employerEmail === user.email);
@@ -241,7 +257,7 @@ async function initDashboard() {
 
         document.getElementById("postJobForm").onsubmit = async (e) => {
             e.preventDefault();
-            await fetch("/api/jobs", {
+            const res = await fetch("/api/jobs", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -256,7 +272,9 @@ async function initDashboard() {
                     requirements: document.getElementById("postReqs").value
                 })
             });
-            alert("Job saved to jobs.csv!");
+            const data = await res.json();
+            if (!res.ok) return alert(data.error || "Job save nahi ho saki.");
+            alert("Job saved to job.csv!");
             await loadJobs();
             initDashboard();
         };
@@ -275,10 +293,16 @@ async function initDashboard() {
 }
 
 function switchAuthTab(tab) {
-    document.getElementById("loginForm").style.display = tab === "login" ? "block" : "none";
-    document.getElementById("registerForm").style.display = tab === "register" ? "block" : "none";
-    document.getElementById("loginTabBtn").classList.toggle("active", tab === "login");
-    document.getElementById("registerTabBtn").classList.toggle("active", tab === "register");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const forgotForm = document.getElementById("forgotForm");
+
+    if (loginForm) loginForm.style.display = tab === "login" ? "block" : "none";
+    if (registerForm) registerForm.style.display = tab === "register" ? "block" : "none";
+    if (forgotForm) forgotForm.style.display = tab === "forgot" ? "block" : "none";
+
+    document.getElementById("loginTabBtn")?.classList.toggle("active", tab === "login");
+    document.getElementById("registerTabBtn")?.classList.toggle("active", tab === "register");
 }
 
 document.getElementById("registerForm")?.addEventListener("submit", async (e) => {
@@ -318,7 +342,7 @@ document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
 document.getElementById("quickApplyForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const file = document.getElementById("applyResumeFile")?.files[0];
-    await fetch("/api/applications", {
+    const res = await fetch("/api/applications", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -331,6 +355,8 @@ document.getElementById("quickApplyForm")?.addEventListener("submit", async (e) 
             portfolio: document.getElementById("applyPortfolio").value
         })
     });
+    const data = await res.json();
+    if (!res.ok) return alert(data.error || "Application save nahi ho saki.");
     alert("Application saved!");
     closeApplyModal();
 });
@@ -338,7 +364,7 @@ document.getElementById("quickApplyForm")?.addEventListener("submit", async (e) 
 document.getElementById("contactForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const inputs = e.target.querySelectorAll("input, textarea");
-    await fetch("/api/messages", {
+    const res = await fetch("/api/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -348,6 +374,8 @@ document.getElementById("contactForm")?.addEventListener("submit", async (e) => 
             message: inputs[3].value
         })
     });
+    const data = await res.json();
+    if (!res.ok) return alert(data.error || "Message save nahi ho saka.");
     alert("Message saved!");
     e.target.reset();
 });

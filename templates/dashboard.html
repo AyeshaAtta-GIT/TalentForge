@@ -6,21 +6,21 @@
     <meta name="description" content="TalentForge - Modern Online Job Portal System">
     <title>TalentForge | Dashboard</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header class="navbar">
         <div class="container nav-container">
-            <a href="index.html" class="logo">🔍 Talent<span>Forge</span></a>
+            <a href="{{ url_for('home') }}" class="logo">🔍 Talent<span>Forge</span></a>
             <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">☰</button>
             <nav class="nav-links" id="navLinks">
-                <a href="index.html" class="nav-item">Home</a>
-                <a href="about.html" class="nav-item">About Us</a>
-                <a href="jobs.html" class="nav-item">Find Jobs</a>
-                <a href="dashboard.html" class="nav-item active" id="navDashboardLink">My Dashboard</a>
-                <a href="contact.html" class="nav-item">Contact</a>
-                <a href="login.html" class="btn-login" id="navAuthBtn">Login</a>
+                <a href="{{ url_for('home') }}" class="nav-item">Home</a>
+                <a href="{{ url_for('render_page', page_name='about.html') }}" class="nav-item">About Us</a>
+                <a href="{{ url_for('render_page', page_name='jobs.html') }}" class="nav-item">Find Jobs</a>
+                <a href="{{ url_for('render_page', page_name='dashboard.html') }}" class="nav-item active" id="navDashboardLink">My Dashboard</a>
+                <a href="{{ url_for('render_page', page_name='contact.html') }}" class="nav-item">Contact</a>
+                <a href="{{ url_for('render_page', page_name='login.html') }}" class="btn-login" id="navAuthBtn">Login</a>
             </nav>
         </div>
     </header>
@@ -45,18 +45,18 @@
             <div>
                 <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="jobs.html">Browse Jobs</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="dashboard.html">Track Applications</a></li>
-                    <li><a href="contact.html">Contact Support</a></li>
+                    <li><a href="{{ url_for('render_page', page_name='jobs.html') }}">Browse Jobs</a></li>
+                    <li><a href="{{ url_for('render_page', page_name='about.html') }}">About Us</a></li>
+                    <li><a href="{{ url_for('render_page', page_name='dashboard.html') }}">Track Applications</a></li>
+                    <li><a href="{{ url_for('render_page', page_name='contact.html') }}">Contact Support</a></li>
                 </ul>
             </div>
             <div>
                 <h4>For Employers</h4>
                 <ul>
-                    <li><a href="dashboard.html">Post a Job</a></li>
-                    <li><a href="dashboard.html">Employer Dashboard</a></li>
-                    <li><a href="login.html">Employer Account</a></li>
+                    <li><a href="{{ url_for('render_page', page_name='dashboard.html') }}">Post a Job</a></li>
+                    <li><a href="{{ url_for('render_page', page_name='dashboard.html') }}">Employer Dashboard</a></li>
+                    <li><a href="{{ url_for('render_page', page_name='login.html') }}">Employer Account</a></li>
                 </ul>
             </div>
         </div>
@@ -89,7 +89,7 @@
             </form>
         </div>
     </div>
-    <script src="data.js"></script>
-    <script src="script.js"></script>
+    <script src="{{ url_for('static', filename='data.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
